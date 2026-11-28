@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mais Auditores, Menos Dívida — Apoio aos Aprovados AFRE SEF-MG (2023)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (100% AUTOCONTIDO - SEM DEPENDÊNCIA EXTERNA DE CSS)
+       ========================================================================== */
+    :root {
+      --bg-dark: #090d16;
+      --bg-navy: #0f172a;
+      --bg-card-dark: #111827;
+      --bg-card-dark-alt: #1e293b;
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --border-light: #e2e8f0;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-inverse: #f8fafc;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-soft: #d1fae5;
+      --red: #ef4444;
+      --red-dark: #b91c1c;
+      --red-soft: #fee2e2;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px -12px rgba(9, 13, 22, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==========================================================================
+       LAYOUT UTILITIES & CONTAINERS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-light {
+      background-color: var(--bg-page);
+    }
+
+    .section-white {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-muted {
+      background-color: var(--bg-muted);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .section-dark {
+      background: radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.14), transparent 45%),
+                  linear-gradient(145deg, var(--bg-dark) 0%, var(--bg-navy) 100%);
+      color: var(--text-inverse);
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .eyebrow-amber { color: var(--amber-dark); }
+    .eyebrow-amber-light { color: var(--amber); }
+    .eyebrow-red { color: var(--red-dark); }
+    .eyebrow-emerald { color: var(--emerald-dark); }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .section-dark .section-subtitle {
+      color: #cbd5e1;
+    }
+
+    /* ==========================================================================
+       STICKY NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+      color: var(--text-inverse);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--amber) 0%, var(--amber-dark) 100%);
+      color: #090d16;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .nav-links a:hover {
+      color: var(--amber);
+    }
+
+    .btn-nav {
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--amber) 0%, var(--amber-dark) 100%);
+      color: #090d16 !important;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .mobile-toggle {
+      display: none;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem 1.25rem;
+      background: var(--bg-navy);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    }
+
+    /* ==========================================================================
+       HERO SECTION & KPI GRID
+       ========================================================================== */
+    .hero {
+      padding: 4.5rem 0 5rem;
+      background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.16), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.12), transparent 45%),
+                  linear-gradient(160deg, #090d16 0%, #0f172a 55%, #111827 100%);
+      color: #ffffff;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero h1 span {
+      color: var(--amber);
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: #cbd5e1;
+      max-width: 640px;
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.45rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--amber) 0%, var(--amber-dark) 100%);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.45rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .hero-kpi-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-kpi-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-kpi-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+    }
+
+    .kpi-red::before { background: var(--red); }
+    .kpi-amber::before { background: var(--amber); }
+    .kpi-emerald::before { background: var(--emerald); }
+
+    .hero-kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-kpi-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-red .hero-kpi-value { color: #fca5a5; }
+    .kpi-amber .hero-kpi-value { color: #fcd34d; }
+    .kpi-emerald .hero-kpi-value { color: #6ee7b7; }
+
+    .hero-kpi-desc {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    /* ==========================================================================
+       SIMULATOR SECTION (#simulador)
+       ========================================================================== */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-dark {
+      background: var(--bg-card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      color: #ffffff;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .slider-group {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .slider-group:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .slider-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .slider-badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--bg-navy);
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    .slider-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--amber-dark);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--amber-dark);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn-preset {
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-muted);
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+      transition: all 0.15s ease;
+    }
+
+    .btn-preset:hover {
+      background: var(--bg-navy);
+      color: #ffffff;
+      border-color: var(--bg-navy);
+    }
+
+    .sim-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @media (max-width: 560px) {
+      .sim-metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    .sim-metric-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .sim-metric-box span {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 0.25rem;
+    }
+
+    .sim-metric-box strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .sim-metric-box small {
+      display: block;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+    }
+
+    .text-emerald { color: #34d399 !important; }
+    .text-amber { color: #fbbf24 !important; }
+
+    .canvas-wrapper {
+      width: 100%;
+      height: 230px;
+      background: rgba(9, 13, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .canvas-wrapper canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .equiv-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 14px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      .equiv-strip { grid-template-columns: 1fr; }
+    }
+
+    .equiv-strip div strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #6ee7b7;
+    }
+
+    .equiv-strip div span {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+    }
+
+    /* ==========================================================================
+       ISENÇÕES, LOCALIZA & STF (#isencoes)
+       ========================================================================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .two-col-grid { grid-template-columns: 1fr; }
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+    }
+
+    .badge-red { background: var(--red-soft); color: var(--red-dark); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber-dark); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+    .badge-navy { background: var(--bg-navy); color: #ffffff; }
+
+    .stf-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-top: 1.15rem;
+      border-left: 5px solid var(--amber);
+    }
+
+    .stf-box h4 {
+      font-size: 0.95rem;
+      color: var(--amber);
+      margin-bottom: 0.5rem;
+    }
+
+    .stf-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .stf-list li strong {
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       MINERAÇÃO, LEI KANDIR & CFEM (#mineracao)
+       ========================================================================== */
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 980px) {
+      .three-col-grid { grid-template-columns: 1fr; }
+    }
+
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+      color: var(--text-main);
+    }
+
+    .pillar-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-note {
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .note-slate { background: var(--bg-muted); border: 1px solid var(--border-light); color: var(--text-main); }
+    .note-amber { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
+    .note-dark { background: var(--bg-navy); color: #f8fafc; }
+
+    .rate-compare-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .callout-banner {
+      margin-top: 2rem;
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      border: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       COMPARATIVO NACIONAL (#estados) & CONCURSO (#concurso)
+       ========================================================================== */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-navy);
+      color: #ffffff;
+      border-color: var(--bg-navy);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--bg-navy);
+      color: #ffffff;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 800;
+    }
+
+    td {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr.row-highlight { background: #fffbeb; }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 960px) {
+      .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .timeline-grid { grid-template-columns: 1fr; }
+    }
+
+    .timeline-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-year {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: var(--bg-navy);
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    /* ==========================================================================
+       ESTÚDIO DE CARDS INSTAGRAM & KIT DE MOBILIZAÇÃO (#mobilizacao)
+       ========================================================================== */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    @media (max-width: 520px) {
+      .tpl-grid { grid-template-columns: 1fr; }
+    }
+
+    .tpl-btn {
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      border: 2px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-main);
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .tpl-btn.active {
+      border-color: var(--bg-navy);
+      background: var(--bg-navy);
+      color: #ffffff;
+    }
+
+    .tpl-tag {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.88rem;
+      margin-top: 0.35rem;
+      margin-bottom: 1rem;
+      background: #ffffff;
+    }
+
+    .ig-preview-box {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 1rem;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+      background: #090d16;
+    }
+
+    .ig-preview-box canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .kit-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .kit-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kit-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .kit-card-head span {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--bg-navy);
+    }
+
+    .btn-copy {
+      padding: 0.42rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--bg-navy);
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-copy:hover { opacity: 0.9; }
+
+    .kit-text {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION & FOOTER
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 999;
+      background: var(--bg-navy);
+      color: #ffffff;
+      border: 1px solid var(--amber);
+      padding: 0.85rem 1.25rem;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(130%);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .footer {
+      background: #060911;
+      color: #94a3b8;
+      padding: 3rem 0 2.5rem;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.84rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 820px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    .footer h4 {
+      color: #ffffff;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .footer ul a:hover { color: var(--amber); }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. BARRA DE NAVEGAÇÃO INSTITUCIONAL FIXA
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#topo" class="brand">
+        <div class="brand-badge">AFRE</div>
+        <div class="brand-text">
+          <strong>Mais Auditores, Menos Dívida</strong>
+          <span>Apoio aos Aprovados SEF-MG • Edital 01/2022</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação Principal">
+        <a href="#simulador">Simulador da Dívida</a>
+        <a href="#isencoes">Isenções &amp; STF (IPVA)</a>
+        <a href="#mineracao">Mineração &amp; CFEM</a>
+        <a href="#estados">Exemplo RS &amp; PR</a>
+        <a href="#concurso">Concurso 2023 (CR)</a>
+        <a href="#mobilizacao" class="btn-nav">Estúdio &amp; Mobilização</a>
+      </nav>
+
+      <button id="mobile-toggle" class="mobile-toggle" aria-label="Abrir Menu">☰</button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="#simulador" class="mob-link">Simulador de Amortização da Dívida</a>
+      <a href="#isencoes" class="mob-link">Isenções, Caso Localiza &amp; STF</a>
+      <a href="#mineracao" class="mob-link">Mineração, Lei Kandir &amp; CFEM</a>
+      <a href="#estados" class="mob-link">Evidência Nacional (RS, PR &amp; PE)</a>
+      <a href="#concurso" class="mob-link">Linha do Tempo Concurso 2023</a>
+      <a href="#mobilizacao" class="mob-link" style="background:#d97706;color:#090d16;font-weight:800;">Gerador de Cards &amp; Kit</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO SECTION & INDICADORES FISCAIS DE MINAS GERAIS
+       ======================================================================== -->
+  <section id="topo" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">
+          <span class="hero-dot"></span>
+          <span>Campanha Técnica • Dados Oficiais SEFAZ-MG &amp; Sindifisco-MG</span>
+        </div>
+
+        <h1>
+          Amortizar a Dívida de Minas sem <span>Aumentar Impostos</span>: Nomeie os Auditores Fiscais!
+        </h1>
+
+        <p class="hero-lead">
+          Minas Gerais possui uma dívida superior a <strong>R$ 170 bilhões</strong>, mas abre mão de <strong>R$ 25,2 bilhões/ano</strong> em benefícios fiscais e deixa grandes operações sem auditoria por falta de pessoal. Convocar o <strong>Cadastro de Reserva do Concurso SEF-MG (homologado em 2023)</strong> é investimento com retorno imediato.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#simulador" class="btn-primary">Simular Amortização da Dívida ↓</a>
+          <a href="#mobilizacao" class="btn-secondary">Gerar Card para Instagram</a>
+        </div>
+      </div>
+
+      <div class="hero-kpi-stack">
+        <div class="hero-kpi-card kpi-red">
+          <div class="hero-kpi-top">
+            <span>Renúncia Fiscal Anual (LOA / SEFAZ-MG)</span>
+            <span>Gasto Tributário</span>
+          </div>
+          <div class="hero-kpi-value">R$ 25,2 Bilhões / ano</div>
+          <p class="hero-kpi-desc">
+            Volume anual de isenções, diferimentos e Regimes Especiais de Tributação (RETs) concedidos em MG sem revisão sistemática.
+          </p>
+        </div>
+
+        <div class="hero-kpi-card kpi-amber">
+          <div class="hero-kpi-top">
+            <span>Concentração de Privilégios</span>
+            <span>Top 20 Grupos</span>
+          </div>
+          <div class="hero-kpi-value">~40% (R$ 7,3 Bi / ano)</div>
+          <p class="hero-kpi-desc">
+            Apenas 20 grandes corporações concentram quase metade dos benefícios fiscais mapeados nos relatórios de transparência de MG.
+          </p>
+        </div>
+
+        <div class="hero-kpi-card kpi-emerald">
+          <div class="hero-kpi-top">
+            <span>Retorno Médio por Auditor Nomeado</span>
+            <span>Produtividade AFRE</span>
+          </div>
+          <div class="hero-kpi-value">~R$ 13,5 Milhões / ano</div>
+          <p class="hero-kpi-desc">
+            Cada Auditor Fiscal (AFRE) na fiscalização e malha fina recupera dezenas de vezes o próprio custo anual de folha (~R$ 420 mil/ano).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. SIMULADOR INTERATIVO DE RECUPERAÇÃO FISCAL E AMORTIZAÇÃO (#simulador)
+       ======================================================================== -->
+  <section id="simulador" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow-amber">Simulador Orçamentário Interativo • Base Dívida MG (~R$ 170 Bi)</span>
+        <h2 class="section-title">Quanto Minas Arrecada a Mais sem Subir Alíquota de Imposto?</h2>
+        <p class="section-subtitle">
+          Ajuste os controles abaixo para simular o impacto fiscal da convocação do <strong>Cadastro de Reserva da SEF-MG (2023)</strong> combinada com a auditoria de regimes especiais e o combate à sonegação de grandes contribuintes.
+        </p>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Controles (Sliders) -->
+        <div class="card">
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="slider-auditors" class="slider-label">1. Nomeação do CR AFRE SEF-MG (2023)</label>
+              <span id="val-auditors" class="slider-badge">300 Auditores</span>
+            </div>
+            <p class="slider-hint">
+              Reforço nas delegacias fiscais e núcleos de grandes contribuintes (retorno estimado: R$ 13,5 mi/ano por auditor).
+            </p>
+            <input type="range" id="slider-auditors" min="50" max="600" step="10" value="300" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="slider-waivers" class="slider-label">2. Revisão de Renúncias Fiscais (R$ 25,2 Bi)</label>
+              <span id="val-waivers" class="slider-badge">20% (R$ 5,04 Bi)</span>
+            </div>
+            <p class="slider-hint">
+              Corte ou revisão de Regimes Especiais de Tributação (RETs) sem contrapartida comprovada de emprego e investimento.
+            </p>
+            <input type="range" id="slider-waivers" min="0" max="50" step="1" value="20" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="slider-evasion" class="slider-label">3. Recuperação de Sonegação &amp; Malha Fiscal</label>
+              <span id="val-evasion" class="slider-badge">15% (R$ 2,70 Bi)</span>
+            </div>
+            <p class="slider-hint">
+              Combate à evasão fiscal estruturada e cruzamento eletrônico de notas sobre passivo sonegado estimado em R$ 18 bi/ano.
+            </p>
+            <input type="range" id="slider-evasion" min="0" max="40" step="1" value="15" />
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="btn-preset" onclick="applyPreset(150, 10, 8)">Cenário Conservador</button>
+            <button type="button" class="btn-preset" onclick="applyPreset(300, 20, 15)">Cenário Equilibrado</button>
+            <button type="button" class="btn-preset" onclick="applyPreset(500, 30, 25)">Choque de Eficiência</button>
+          </div>
+        </div>
+
+        <!-- Resultados & Gráfico -->
+        <div class="card-dark">
+          <div class="sim-metrics-grid">
+            <div class="sim-metric-box">
+              <span>Arrecadação Extra Bruta / Ano</span>
+              <strong id="out-gross" class="text-emerald">R$ 11,79 Bi</strong>
+              <small>Sem aumentar 1% de ICMS ou IPVA</small>
+            </div>
+
+            <div class="sim-metric-box">
+              <span>Superávit Líquido (Pós-Folha CR)</span>
+              <strong id="out-net" class="text-amber">R$ 11,66 Bi</strong>
+              <small id="out-cost-note">Custo anual dos 300 AFREs: R$ 0,13 Bi</small>
+            </div>
+
+            <div class="sim-metric-box">
+              <span>Amortização da Dívida (4 Anos)</span>
+              <strong id="out-debt-4y">R$ 46,66 Bi</strong>
+              <small id="out-debt-pct">Equivale a 27,4% da dívida de MG</small>
+            </div>
+
+            <div class="sim-metric-box">
+              <span>Relação Retorno / Custo (ROI)</span>
+              <strong id="out-roi" class="text-emerald">93,6x</strong>
+              <small>Para cada R$ 1 investido no AFRE</small>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="sim-chart"></canvas>
+          </div>
+
+          <div class="equiv-strip">
+            <div>
+              <strong id="eq-hospitals">77</strong>
+              <span>Hospitais Regionais / ano</span>
+            </div>
+            <div>
+              <strong id="eq-schools">1.458</strong>
+              <span>Escolas Estaduais / ano</span>
+            </div>
+            <div>
+              <strong id="eq-roads">3.888 km</strong>
+              <span>Rodovias Recuperadas / ano</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. TRANSPARÊNCIA DE ISENÇÕES, CASO LOCALIZA & JURISPRUDÊNCIA STF (#isencoes)
+       ======================================================================== -->
+  <section id="isencoes" class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow-red">Transparência Fiscal &amp; Jurisprudência Vinculante do STF</span>
+        <h2 class="section-title">Quem Deixa de Pagar em Minas e o Caso das Locadoras (R$ 460 Milhões)</h2>
+        <p class="section-subtitle">
+          Relatórios de transparência da SEFAZ-MG e levantamentos legislativos mostram que os benefícios se concentram em poucos gigantes — enquanto o argumento oficial de "perda de emplacamento" no IPVA já foi derrubado pelo Supremo Tribunal Federal.
+        </p>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Coluna 1: Concentração de Benefícios -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+            <h3 style="font-size:1.15rem;font-weight:800;">Top Beneficiários de Incentivos em MG</h3>
+            <span class="badge badge-amber">R$ 7,3 Bi nos Top 20</span>
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-secondary);">
+            Ordem de grandeza anual dos regimes especiais e incentivos fiscais divulgados nos demonstrativos estaduais:
+          </p>
+
+          <div class="bar-list">
+            <div>
+              <div class="bar-item-head">
+                <span>1. Stellantis (Automotivo • Betim/MG)</span>
+                <span>~R$ 1,85 Bi / ano</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:92%;background:#0f172a;"></div></div>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span>2. Ambev (Bebidas • Regimes Especiais)</span>
+                <span>~R$ 940 Mi / ano</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:65%;background:#d97706;"></div></div>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span>3. Setor de Locadoras (IPVA 1% + ICMS Frota)</span>
+                <span>~R$ 622,7 Mi / ano</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:52%;background:#b91c1c;"></div></div>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span>4. Mercado Livre / E-commerce (RET Logístico)</span>
+                <span>~R$ 510 Mi / ano</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:44%;background:#059669;"></div></div>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span>5. Souza Cruz &amp; Demais 15 Grandes Grupos</span>
+                <span>~R$ 3,38 Bi / ano</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:82%;background:#475569;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Caso Localiza & STF -->
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+              <h3 style="font-size:1.15rem;font-weight:800;">Caso Localiza (Lei 24.383/2023) vs. STF</h3>
+              <span class="badge badge-red">R$ 460 Mi Perdoados</span>
+            </div>
+            <p style="font-size:0.87rem;color:var(--text-secondary);margin-bottom:0.75rem;">
+              A "Emenda Salim Mattar" (Lei Estadual 24.383/2023) dispensou retroativamente o complemento de IPVA na venda de seminovos com menos de 12 meses, anistiando cerca de <strong>R$ 460 milhões</strong> da Localiza e mantendo renúncia contínua de <strong>R$ 622,7 milhões/ano</strong> (admitida pelo próprio Executivo).
+            </p>
+            <p style="font-size:0.87rem;color:var(--text-secondary);">
+              A justificativa oficial foi de que as locadoras transfeririam o emplacamento para outros estados. <strong>Esse argumento não se sustenta juridicamente:</strong>
+            </p>
+          </div>
+
+          <div class="stf-box">
+            <h4>O que decidiu o Supremo Tribunal Federal (STF):</h4>
+            <ul class="stf-list">
+              <li>
+                <strong>• Tema 708 (RE 1.016.605) &amp; Tema 1.198:</strong> O IPVA pertence ao Estado onde o proprietário mantém sua <strong>sede ou domicílio tributário</strong> (Belo Horizonte/MG no caso da Localiza), independentemente do local de emplacamento fraudulento.
+              </li>
+              <li>
+                <strong>• ADI 4.376 (Julgada em Agosto de 2026):</strong> O STF reafirmou que estados não podem atrair frotas de locadoras mediante "guerra fiscal" de IPVA para veículos que operam e têm sede em outra unidade da Federação.
+              </li>
+              <li>
+                <strong>• Conclusão Fiscal:</strong> Minas abriu mão de <strong>R$ 460 milhões</strong> (valor suficiente para pagar mais de <strong>1.000 Auditores Fiscais por ano</strong>) sem necessidade jurídica!
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. MINERAÇÃO EM MINAS GERAIS: LEI KANDIR, CFEM E AUDITORIA (#mineracao)
+       ======================================================================== -->
+  <section id="mineracao" class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow-red">O Paradoxo Fiscal da Mineração • Estudos Sindifisco-MG &amp; SEFAZ-MG</span>
+        <h2 class="section-title">Mineração em Minas: Riqueza Extraída, Tributação Mínima e Falta de Fiscalização</h2>
+        <p class="section-subtitle">
+          Quando o Estado divulga listas convencionais de benefícios fiscais, grandes mineradoras parecem "invisíveis". Na prática, o setor opera sob imunidades bilionárias, royalties muito inferiores aos do petróleo e operações complexas que exigem a atuação urgente de novos <strong>Auditores Fiscais (AFRE)</strong>.
+        </p>
+      </div>
+
+      <div class="three-col-grid">
+        <!-- Pilar 1 -->
+        <article class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <div class="pillar-icon" style="background:#0f172a;color:#f59e0b;">01</div>
+              <span class="badge badge-red">Perda &gt; R$ 120 Bi</span>
+            </div>
+            <h3>Efeito Invisível da Lei Kandir e Créditos de ICMS</h3>
+            <p>
+              Por força da <strong>Lei Kandir</strong>, a exportação de minério de ferro bruto tem imunidade de ICMS — gerando uma perda histórica estimada em mais de <strong>R$ 120 bilhões</strong> para Minas Gerais.
+            </p>
+            <p>
+              Além de não recolher ICMS na exportação, as mineradoras acumulam bilhões em <strong>créditos tributários</strong> sobre insumos, óleo diesel e energia elétrica, além de diferimentos internos. Auditar e homologar esses créditos exige perícia contábil exclusiva de Auditores Fiscais.
+            </p>
+          </div>
+          <div class="pillar-note note-slate">
+            <strong>Risco Fiscal:</strong> Sem auditores suficientes na SEF-MG, créditos acumulados sem lastro podem ser monetizados ou transferidos a terceiros, drenando o caixa estadual.
+          </div>
+        </article>
+
+        <!-- Pilar 2 -->
+        <article class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <div class="pillar-icon" style="background:#b91c1c;color:#ffffff;">02</div>
+              <span class="badge badge-amber">Estudo Sindifisco-MG</span>
+            </div>
+            <h3>Royalties da Mineração (2,76%) vs. Petróleo (18,18%)</h3>
+            <p>
+              Levantamentos do <strong>Sindifisco-MG</strong> demonstram que um recurso mineral finito deixa pouquíssima riqueza tributária em solo mineiro comparado ao petróleo, além de somar <strong>R$ 49 bilhões</strong> em isenções federais (2015–2025).
+            </p>
+
+            <div class="rate-compare-box">
+              <div style="margin-bottom:0.75rem;">
+                <div class="bar-item-head" style="font-size:0.78rem;">
+                  <span>Royalties Médios do Petróleo</span>
+                  <span style="color:#059669;">18,18%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:90%;background:#059669;"></div></div>
+              </div>
+
+              <div>
+                <div class="bar-item-head" style="font-size:0.78rem;">
+                  <span>Alíquota Média Efetiva CFEM (Minérios)</span>
+                  <span style="color:#b91c1c;">2,76%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:15%;background:#b91c1c;"></div></div>
+                <span style="display:block;font-size:0.72rem;color:var(--text-muted);margin-top:0.25rem;">Varia de 1% a 3,5% sobre o faturamento líquido.</span>
+              </div>
+            </div>
+          </div>
+          <div class="pillar-note note-amber">
+            <strong>Debate 2026 na ALMG:</strong> Projetos discutem a inclusão de <strong>nióbio e ouro</strong> na TFRM e uma contribuição de infraestrutura para compensar impactos ambientais e viários.
+          </div>
+        </article>
+
+        <!-- Pilar 3 -->
+        <article class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <div class="pillar-icon" style="background:#059669;color:#ffffff;">03</div>
+              <span class="badge badge-emerald">PL 4.931 • SEF-MG</span>
+            </div>
+            <h3>Combate ao Subfaturamento e Fiscalização Integrada</h3>
+            <p>
+              A base de cálculo do ICMS interno e da CFEM depende do valor declarado na saída da mina — ponto vulnerável a <strong>subfaturamento entre empresas do mesmo grupo</strong> e divergências no teor de pureza do minério.
+            </p>
+            <p>
+              Tramita na ALMG o <strong>PL 4.931</strong>, estruturando a fiscalização coordenada pela <strong>SEF-MG</strong> com municípios mineradores, cruzando notas fiscais eletrônicas, transporte ferroviário e embarques portuários.
+            </p>
+          </div>
+          <div class="pillar-note note-dark">
+            <strong style="color:#f59e0b;">Por que convocar o CR 2023?</strong> Auditar preços de transferência internacional e grandes mineradoras demanda inteligência fiscal especializada. Sem nomear os aprovados, Minas deixa bilhões na mesa.
+          </div>
+        </article>
+      </div>
+
+      <div class="callout-banner">
+        <div style="max-width:760px;">
+          <span class="eyebrow eyebrow-amber-light">Conclusão Técnica sobre o Setor Mineral</span>
+          <h3 style="font-size:1.3rem;margin-bottom:0.4rem;">
+            Não falta riqueza em Minas Gerais — falta braço fiscalizador para auditar os grandes conglomerados.
+          </h3>
+          <p style="font-size:0.88rem;color:#cbd5e1;">
+            Convocar o Cadastro de Reserva da SEF-MG (Edital 01/2022) fortalece imediatamente as delegacias fiscais e os núcleos de auditoria de grandes contribuintes, recuperando receitas legítimas sem onerar a população mineira.
+          </p>
+        </div>
+        <a href="#mobilizacao" class="btn-primary">Gerar Card sobre Mineração →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. EVIDÊNCIA NACIONAL: O QUE ACONTECEU ONDE NOMEARAM AUDITORES (#estados)
+       ======================================================================== -->
+  <section id="estados" class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow-emerald">Evidência Empírica • Outros Estados vs. Minas Gerais</span>
+        <h2 class="section-title">Onde Nomearam Auditores Fiscais, a Arrecadação Deu um Salto</h2>
+        <p class="section-subtitle">
+          Estados com grave crise fiscal — inclusive também submetidos ao Regime de Recuperação Fiscal (RRF), como o Rio Grande do Sul — reforçaram seus quadros de Auditores Fiscais e bateram recordes de receita sem aumentar impostos.
+        </p>
+      </div>
+
+      <div class="filter-tabs" role="tablist">
+        <button type="button" class="tab-btn active" onclick="filterStates('all', this)">Todos os Estados</button>
+        <button type="button" class="tab-btn" onclick="filterStates('rrf', this)">Comparativo Direto RRF (RS vs. MG)</button>
+        <button type="button" class="tab-btn" onclick="filterStates('expansao', this)">Expansão de Quadros (PR &amp; PE)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Estado / Órgão</th>
+              <th>Ação no Quadro de Auditores</th>
+              <th>Impacto Financeiro e Arrecadatório</th>
+              <th>Lição para Minas Gerais</th>
+            </tr>
+          </thead>
+          <tbody id="states-tbody">
+            <tr data-cat="rrf">
+              <td><strong>Rio Grande do Sul (SEFAZ-RS)</strong><br><span class="badge badge-emerald">Mesmo RRF de MG</span></td>
+              <td>Posse de <strong>67 novos Auditores-Fiscais</strong> em 2025 + assinatura de <strong>novo edital em nov/2026</strong>.</td>
+              <td>Receita corrente saltou <strong>+9% (+R$ 5,5 bilhões)</strong>, atingindo R$ 69,6 bi, além de <strong>R$ 2 bilhões recuperados</strong> nos programas Refaz.</td>
+              <td>Mesmo sob teto do RRF, investir no Fisco gerou superávit orçamentário e pagamento em dia.</td>
+            </tr>
+            <tr data-cat="expansao">
+              <td><strong>Paraná (SEFAZ-PR)</strong><br><span class="badge badge-navy">4,7x Vagas Iniciais</span></td>
+              <td>Edital previa 50 vagas imediatas, mas o Estado convocou <strong>237 Auditores Fiscais</strong> até 2026.</td>
+              <td>Expansão da malha fiscal eletrônica e recordes sucessivos na arrecadação própria de ICMS sem elevação de alíquota modal.</td>
+              <td>O próprio Executivo reconheceu que o retorno de cada auditor supera amplamente o custo de folha.</td>
+            </tr>
+            <tr data-cat="expansao">
+              <td><strong>Pernambuco (SEFAZ-PE)</strong><br><span class="badge badge-navy">Convocação Contínua</span></td>
+              <td>Sucessivas nomeações do Cadastro de Reserva (concurso 2023) ao longo de 2024 e 2025.</td>
+              <td>Substituição da perda de receita pela ampliação da inteligência fiscal e combate à sonegação interestadual.</td>
+              <td>Concursos recentes só entregam resultado pleno quando o Cadastro de Reserva é aproveitado.</td>
+            </tr>
+            <tr data-cat="rrf" class="row-highlight">
+              <td><strong>Minas Gerais (SEF-MG)</strong><br><span class="badge badge-red">Alerta de Gargalo</span></td>
+              <td>Quase 20 anos sem concurso (2005–2022). Edital 01/2022 homologado em <strong>dez/2023</strong> com CR aguardando nomeação.</td>
+              <td>Dívida superior a <strong>R$ 170 bi</strong>, R$ 25,2 bi/ano em renúncias fiscais e passivo bilionário sem equipe suficiente para auditar.</td>
+              <td><strong>Convocar o CR 2023</strong> é a medida mais rápida e segura para equilibrar as contas mineiras.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. LINHA DO TEMPO DO CONCURSO & RIGOR CONSTITUCIONAL (#concurso)
+       ======================================================================== -->
+  <section id="concurso" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow-amber">Carreira Típica de Estado • Art. 37, XXII da Constituição Federal</span>
+        <h2 class="section-title">Por Que Apenas o Auditor Fiscal (AFRE) Pode Recuperar Essa Receita?</h2>
+        <p class="section-subtitle">
+          A constituição do crédito tributário (lançamento fiscal, lavratura de auto de infração e auditoria contábil) é atribuição privativa dos Auditores Fiscais da Receita Estadual — carreira que ficou quase duas décadas sem reposição em Minas Gerais.
+        </p>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="timeline-card">
+          <span class="timeline-year">2005 – 2022</span>
+          <h3 style="font-size:1.02rem;margin-bottom:0.45rem;">Quase 20 Anos de Defasagem</h3>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">
+            Aposentadorias em massa reduziram drasticamente o quadro ativo da SEF-MG enquanto a economia e a complexidade tributária cresceram.
+          </p>
+        </div>
+
+        <div class="timeline-card">
+          <span class="timeline-year">Edital 01/2022</span>
+          <h3 style="font-size:1.02rem;margin-bottom:0.45rem;">Concurso de Altíssimo Nível</h3>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">
+            Seleção rigorosa em múltiplas etapas (provas objetivas, discursivas e títulos) para formar Auditores prontos para auditoria digital e contábil.
+          </p>
+        </div>
+
+        <div class="timeline-card">
+          <span class="timeline-year">Dezembro / 2023</span>
+          <h3 style="font-size:1.02rem;margin-bottom:0.45rem;">Homologação do Resultado</h3>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">
+            Aprovados no Cadastro de Reserva (CR) já selecionados e prontos para posse imediata, sem custo ou demora de novo certame.
+          </p>
+        </div>
+
+        <div class="timeline-card" style="border-color:var(--amber-dark);background:#fffbeb;">
+          <span class="timeline-year">Agora • Prioridade MG</span>
+          <h3 style="font-size:1.02rem;margin-bottom:0.45rem;">Convocação do CR = Superávit</h3>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">
+            Alinhado aos estudos técnicos do <strong>Sindifisco-MG</strong> e da <strong>SEFAZ-MG</strong>: nomear o CR fortalece a fiscalização e abate a dívida estadual.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. ESTÚDIO DE CARDS PARA INSTAGRAM & KIT DE MOBILIZAÇÃO (#mobilizacao)
+       ======================================================================== -->
+  <section id="mobilizacao" class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow-amber">Kit Digital de Apoio aos Aprovados • Instagram &amp; ALMG</span>
+        <h2 class="section-title">Estúdio de Cards para Instagram e Mensagens Prontas</h2>
+        <p class="section-subtitle">
+          Gere artes padronizadas em alta definição (1080×1080 px) com os dados oficiais de Minas Gerais, baixe em PNG e copie os textos prontos para mobilizar parlamentares na ALMG e engajar nas redes sociais.
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Gerador Visual Canvas -->
+        <div class="card">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:0.85rem;">1. Personalize seu Card (1080×1080 px)</h3>
+
+          <div class="tpl-grid">
+            <button type="button" id="tpl-btn-1" class="tpl-btn active" onclick="selectCardTemplate(1)">
+              <span class="tpl-tag" style="color:#f59e0b;">TEMA 01</span>
+              R$ 460 Mi Perdoados vs. CR SEF-MG
+            </button>
+            <button type="button" id="tpl-btn-2" class="tpl-btn" onclick="selectCardTemplate(2)">
+              <span class="tpl-tag" style="color:#10b981;">TEMA 02</span>
+              Exemplo RS: +R$ 5,5 Bi sem Imposto
+            </button>
+            <button type="button" id="tpl-btn-3" class="tpl-btn" onclick="selectCardTemplate(3)">
+              <span class="tpl-tag" style="color:#ef4444;">TEMA 03</span>
+              20 Empresas = 40% das Isenções
+            </button>
+            <button type="button" id="tpl-btn-4" class="tpl-btn" onclick="selectCardTemplate(4)">
+              <span class="tpl-tag" style="color:#d97706;">TEMA 04</span>
+              Mineração: 2,76% CFEM vs. Dívida MG
+            </button>
+          </div>
+
+          <label for="card-supporter-name" style="font-size:0.8rem;font-weight:700;color:var(--text-main);">
+            Assinatura / @Perfil de Apoio no Rodapé do Card:
+          </label>
+          <input type="text" id="card-supporter-name" class="input-field" value="@aprovados.sefazmg • Apoio CR 2023" maxlength="44" />
+
+          <div class="ig-preview-box">
+            <canvas id="ig-canvas" width="1080" height="1080"></canvas>
+          </div>
+
+          <button type="button" onclick="downloadInstagramCard()" class="btn-primary" style="width:100%;">
+            Baixar Card PNG em Alta Resolução (1080×1080)
+          </button>
+        </div>
+
+        <!-- Textos Prontos para Copiar -->
+        <div class="kit-stack">
+          <div class="kit-card">
+            <div class="kit-card-head">
+              <span>Legenda Instagram • Caso Localiza &amp; STF</span>
+              <button type="button" class="btn-copy" onclick="copyText('txt-ig-1', 'Legenda do Instagram copiada!')">Copiar Texto</button>
+            </div>
+            <div id="txt-ig-1" class="kit-text">🚨 MINAS PERDOOU R$ 460 MILHÕES DE IPVA DE LOCADORAS, MAS DIZ QUE NÃO TEM VERBA PARA NOMEAR AUDITORES FISCAIS?
+
+Enquanto a Lei 24.383/2023 anistiou R$ 460 milhões de dívida retroativa (valor que paga mais de 1.000 Auditores Fiscais por ano!), o próprio STF já decidiu no Tema 708 e na ADI 4.376 que o IPVA pertence ao estado da sede da empresa (MG) — derrubando a desculpa de "fuga de emplacamento".
+
+Minas não precisa aumentar impostos do cidadão: precisa auditar privilégios e convocar o Cadastro de Reserva da SEF-MG (homologado em 2023)!
+
+#MaisAuditoresMenosDivida #NomeiaSEFMG #JusticaFiscalMG #ConcursoSEFMG</div>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-card-head">
+              <span>Post Instagram • Mineração, Lei Kandir &amp; CFEM</span>
+              <button type="button" class="btn-copy" style="background:#b91c1c;" onclick="copyText('txt-ig-2', 'Texto sobre Mineração copiado!')">Copiar Texto</button>
+            </div>
+            <div id="txt-ig-2" class="kit-text">⛏️ MINERAÇÃO EM MINAS: RIQUEZA EXTRAÍDA E TRIBUTAÇÃO MÍNIMA!
+
+Enquanto os royalties do petróleo chegam a 18,18%, a alíquota média efetiva da CFEM na mineração é de apenas 2,76% — além da perda histórica superior a R$ 120 bilhões com a Lei Kandir e do acúmulo bilionário de créditos de ICMS!
+
+Para auditar grandes mineradoras, combater o subfaturamento na origem (PL 4.931) e fiscalizar créditos acumulados, Minas precisa de quem tem competência constitucional: os Auditores Fiscais da Receita Estadual (AFRE)!
+
+Convoque já o Cadastro de Reserva da SEF-MG (Edital 01/2022)!
+#MaisAuditoresMenosDivida #NomeiaSEFMG #MineracaoMG #JusticaFiscal</div>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-card-head">
+              <span>Ofício / Mensagem para Deputados da ALMG</span>
+              <button type="button" class="btn-copy" style="background:#059669;" onclick="copyText('txt-almg', 'Mensagem para Deputados copiada!')">Copiar Texto</button>
+            </div>
+            <div id="txt-almg" class="kit-text">Prezado(a) Deputado(a) Estadual,
+
+Solicitamos o seu apoio institucional à convocação dos aprovados no Cadastro de Reserva do concurso de Auditor Fiscal da Receita Estadual (SEF-MG — Edital 01/2022, homologado em dezembro de 2023).
+
+Conforme dados da SEFAZ-MG e estudos do Sindifisco-MG, Minas Gerais concede R$ 25,2 bilhões/ano em renúncias fiscais (com 40% concentrados em apenas 20 grupos econômicos). No Rio Grande do Sul — também submetido ao RRF — a posse de novos auditores elevou a receita corrente em +9% (+R$ 5,5 bilhões) sem elevação de impostos.
+
+Nomear os Auditores Fiscais é investimento autossustentável (retorno médio superior a R$ 13,5 milhões/ano por auditor) essencial para amortizar a dívida mineira sem onerar o cidadão.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. RODAPÉ INSTITUCIONAL
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Mais Auditores, Menos Dívida • Apoio CR SEF-MG</h4>
+          <p style="line-height:1.6;">
+            Iniciativa informativa de apoio à comissão dos aprovados no Cadastro de Reserva do concurso para Auditor Fiscal da Receita Estadual de Minas Gerais (Edital 01/2022 — homologado em 2023). Conteúdo fundamentado em dados públicos da SEFAZ-MG, LOA/MG, jurisprudência do STF e estudos técnicos do Sindifisco-MG.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navegação Rápida</h4>
+          <ul>
+            <li><a href="#simulador">Simulador da Dívida (MG)</a></li>
+            <li><a href="#isencoes">Isenções, Localiza &amp; STF</a></li>
+            <li><a href="#mineracao">Mineração, Lei Kandir &amp; CFEM</a></li>
+            <li><a href="#estados">Evidência Nacional (RS / PR / PE)</a></li>
+            <li><a href="#mobilizacao">Estúdio de Cards Instagram</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Fontes Técnicas de Referência</h4>
+          <ul>
+            <li>• Relatórios de Transparência Fiscal — SEFAZ-MG</li>
+            <li>• Lei Orçamentária Anual (LOA/MG) &amp; Lei 24.383/2023</li>
+            <li>• Estudos Tributários — Sindifisco-MG</li>
+            <li>• Jurisprudência STF: Tema 708, ADI 4.376 &amp; Tema 1.198</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Mobilização pela Valorização da Administração Tributária de Minas Gerais (AFRE SEF-MG).</span>
+        <span>Justiça Fiscal: Auditar privilégios em vez de aumentar impostos.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Copiado com sucesso!</div>
+
+  <!-- ========================================================================
+       10. JAVASCRIPT INTERATIVO (SIMULADOR, GRÁFICOS, ESTÚDIO IG & CLIPBOARD)
+       ======================================================================== -->
+  <script>
+    // ------------------------------------------------------------------------
+    // A. Menu Mobile
+    // ------------------------------------------------------------------------
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+
+    if (mobileToggle && mobileDrawer) {
+      mobileToggle.addEventListener('click', () => {
+        mobileDrawer.classList.toggle('open');
+      });
+
+      document.querySelectorAll('.mob-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+        });
+      });
+    }
+
+    // ------------------------------------------------------------------------
+    // B. Toast Notification & Clipboard (Compatível com iframe via execCommand)
+    // ------------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    function copyText(elementId, successMsg) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.innerText || el.textContent;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Texto copiado para a área de transferência!');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ------------------------------------------------------------------------
+    // C. Filtro de Estados (#estados)
+    // ------------------------------------------------------------------------
+    function filterStates(category, btnEl) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const rows = document.querySelectorAll('#states-tbody tr');
+      rows.forEach(row => {
+        const rowCat = row.getAttribute('data-cat');
+        if (category === 'all' || rowCat === category) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // ------------------------------------------------------------------------
+    // D. Simulador Fiscal & Gráfico Canvas (#simulador)
+    // ------------------------------------------------------------------------
+    const sliderAuditors = document.getElementById('slider-auditors');
+    const sliderWaivers = document.getElementById('slider-waivers');
+    const sliderEvasion = document.getElementById('slider-evasion');
+    const simCanvas = document.getElementById('sim-chart');
+
+    const TOTAL_WAIVERS_BI = 25.2;   // R$ 25,2 bi/ano de renúncia fiscal em MG
+    const EST_EVASION_BI = 18.0;     // R$ 18,0 bi/ano de sonegação estimada
+    const MG_DEBT_BI = 170.0;        // ~R$ 170 bi dívida consolidada MG
+    const RETURN_PER_AFRE_MI = 13.5; // R$ 13,5 mi/ano retorno bruto médio por auditor
+    const COST_PER_AFRE_MI = 0.42;   // R$ 420 mil/ano custo anual médio por auditor
+
+    function formatBr(num, decimals = 2) {
+      return num.toLocaleString('pt-BR', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function applyPreset(auditors, waiversPct, evasionPct) {
+      sliderAuditors.value = auditors;
+      sliderWaivers.value = waiversPct;
+      sliderEvasion.value = evasionPct;
+      updateSimulator();
+    }
+
+    function drawSimChart(auditorGainBi, waiverGainBi, evasionGainBi, annualCostBi) {
+      if (!simCanvas) return;
+      const parent = simCanvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const rectW = parent.clientWidth - 24;
+      const rectH = parent.clientHeight - 24;
+      if (rectW <= 0 || rectH <= 0) return;
+
+      simCanvas.width = rectW * dpr;
+      simCanvas.height = rectH * dpr;
+
+      const ctx = simCanvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, rectW, rectH);
+
+      const items = [
+        { label: 'Auditores CR', val: auditorGainBi, color: '#10b981' },
+        { label: 'Revisão RETs', val: waiverGainBi, color: '#f59e0b' },
+        { label: 'Malha/Evasão', val: evasionGainBi, color: '#38bdf8' },
+        { label: 'Custo Folha', val: annualCostBi, color: '#ef4444' }
+      ];
+
+      const maxVal = Math.max(8, ...items.map(i => i.val)) * 1.18;
+      const padLeft = 16;
+      const padRight = 16;
+      const padTop = 28;
+      const padBottom = 30;
+      const plotW = rectW - padLeft - padRight;
+      const plotH = rectH - padTop - padBottom;
+      const colStep = plotW / items.length;
+      const barW = Math.min(54, colStep * 0.56);
+
+      // Baseline
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padLeft, padTop + plotH);
+      ctx.lineTo(rectW - padRight, padTop + plotH);
+      ctx.stroke();
+
+      items.forEach((item, idx) => {
+        const cx = padLeft + colStep * idx + colStep / 2;
+        const barH = Math.max(4, (item.val / maxVal) * plotH);
+        const x = cx - barW / 2;
+        const y = padTop + plotH - barH;
+
+        ctx.fillStyle = item.color;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(x, y, barW, barH, [6, 6, 0, 0]) : ctx.rect(x, y, barW, barH);
+        ctx.fill();
+
+        // Value on top
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('R$ ' + formatBr(item.val, 2) + ' Bi', cx, y - 7);
+
+        // Label at bottom
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText(item.label, cx, padTop + plotH + 18);
+      });
+    }
+
+    function updateSimulator() {
+      const auditors = parseInt(sliderAuditors.value, 10);
+      const waiversPct = parseInt(sliderWaivers.value, 10);
+      const evasionPct = parseInt(sliderEvasion.value, 10);
+
+      const auditorGainBi = (auditors * RETURN_PER_AFRE_MI) / 1000;
+      const waiverGainBi = TOTAL_WAIVERS_BI * (waiversPct / 100);
+      const evasionGainBi = EST_EVASION_BI * (evasionPct / 100);
+
+      const grossAnnualBi = auditorGainBi + waiverGainBi + evasionGainBi;
+      const annualCostBi = (auditors * COST_PER_AFRE_MI) / 1000;
+      const netAnnualBi = Math.max(0, grossAnnualBi - annualCostBi);
+      const debt4YearsBi = netAnnualBi * 4;
+      const debtPct = (debt4YearsBi / MG_DEBT_BI) * 100;
+      const roi = annualCostBi > 0 ? (auditorGainBi / annualCostBi) : 0;
+
+      // Update UI badges
+      document.getElementById('val-auditors').textContent = `${auditors} Auditores`;
+      document.getElementById('val-waivers').textContent = `${waiversPct}% (R$ ${formatBr(waiverGainBi, 2)} Bi)`;
+      document.getElementById('val-evasion').textContent = `${evasionPct}% (R$ ${formatBr(evasionGainBi, 2)} Bi)`;
+
+      // Update output cards
+      document.getElementById('out-gross').textContent = `R$ ${formatBr(grossAnnualBi, 2)} Bi`;
+      document.getElementById('out-net').textContent = `R$ ${formatBr(netAnnualBi, 2)} Bi`;
+      document.getElementById('out-cost-note').textContent = `Custo anual dos ${auditors} AFREs: R$ ${formatBr(annualCostBi, 2)} Bi`;
+      document.getElementById('out-debt-4y').textContent = `R$ ${formatBr(debt4YearsBi, 2)} Bi`;
+      document.getElementById('out-debt-pct').textContent = `Equivale a ${formatBr(debtPct, 1)}% da dívida de MG`;
+      document.getElementById('out-roi').textContent = `${formatBr(roi, 1)}x`;
+
+      // Social equivalencies (1 hospital = R$ 150 mi; 1 escola = R$ 8 mi; 1 km rodovia = R$ 3 mi)
+      const netMi = netAnnualBi * 1000;
+      document.getElementById('eq-hospitals').textContent = Math.floor(netMi / 150).toLocaleString('pt-BR');
+      document.getElementById('eq-schools').textContent = Math.floor(netMi / 8).toLocaleString('pt-BR');
+      document.getElementById('eq-roads').textContent = `${Math.floor(netMi / 3).toLocaleString('pt-BR')} km`;
+
+      drawSimChart(auditorGainBi, waiverGainBi, evasionGainBi, annualCostBi);
+    }
+
+    if (sliderAuditors && sliderWaivers && sliderEvasion) {
+      sliderAuditors.addEventListener('input', updateSimulator);
+      sliderWaivers.addEventListener('input', updateSimulator);
+      sliderEvasion.addEventListener('input', updateSimulator);
+    }
+
+    // ------------------------------------------------------------------------
+    // E. Estúdio de Cards para Instagram (1080x1080 PNG)
+    // ------------------------------------------------------------------------
+    let currentCardTemplate = 1;
+    const igCanvas = document.getElementById('ig-canvas');
+    const cardNameInput = document.getElementById('card-supporter-name');
+
+    function selectCardTemplate(tplId) {
+      currentCardTemplate = tplId;
+      document.querySelectorAll('.tpl-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`tpl-btn-${tplId}`);
+      if (activeBtn) activeBtn.classList.add('active');
+      renderInstagramCard();
+    }
+
+    function renderInstagramCard() {
+      if (!igCanvas) return;
+      const ctx = igCanvas.getContext('2d');
+      const W = 1080;
+      const H = 1080;
+
+      // Dark institutional background
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#090d16');
+      grad.addColorStop(1, '#111827');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle decorative grid lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.lineWidth = 2;
+      for (let x = 0; x <= W; x += 90) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
+        ctx.stroke();
+      }
+
+      // Top Accent Stripe
+      const stripeColors = { 1: '#ef4444', 2: '#10b981', 3: '#f59e0b', 4: '#d97706' };
+      ctx.fillStyle = stripeColors[currentCardTemplate] || '#f59e0b';
+      ctx.fillRect(0, 0, W, 24);
+
+      // Header Tag
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+      ctx.fillRect(88, 86, 540, 52);
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '800 22px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('MAIS AUDITORES, MENOS DÍVIDA • SEF-MG', 112, 120);
+
+      if (currentCardTemplate === 1) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 64px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillText('R$ 460 MILHÕES', 88, 255);
+        ctx.fillStyle = '#fca5a5';
+        ctx.fillText('PERDOADOS DE IPVA.', 88, 335);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 31px Inter, sans-serif';
+        ctx.fillText('Minas anistiou dívida retroativa das locadoras', 88, 415);
+        ctx.fillText('(Lei 24.383/2023), mesmo com o STF (Tema 708)', 88, 460);
+        ctx.fillText('proibindo a fuga de IPVA por troca de placa.', 88, 505);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(88, 565, W - 176, 225);
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(88, 565, 14, 225);
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '800 32px Inter, sans-serif';
+        ctx.fillText('ESSE VALOR PAGA +1.000 AUDITORES!', 130, 635);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '500 28px Inter, sans-serif';
+        ctx.fillText('Basta de renúncia fiscal sem retorno.', 130, 690);
+        ctx.fillText('Nomeie o Cadastro de Reserva SEF-MG (2023)!', 130, 738);
+      } else if (currentCardTemplate === 2) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 62px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillText('NO RIO GRANDE DO SUL:', 88, 255);
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('+R$ 5,5 BI NA RECEITA.', 88, 335);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 31px Inter, sans-serif';
+        ctx.fillText('Também no Regime de Recuperação Fiscal,', 88, 415);
+        ctx.fillText('a SEFAZ-RS deu posse a novos Auditores Fiscais,', 88, 460);
+        ctx.fillText('recuperou R$ 2 bi e cresceu 9% sem subir imposto.', 88, 505);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(88, 565, W - 176, 225);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(88, 565, 14, 225);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 32px Inter, sans-serif';
+        ctx.fillText('AUDITOR FISCAL NÃO É GASTO: É RETORNO!', 130, 635);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '500 28px Inter, sans-serif';
+        ctx.fillText('Retorno médio de ~R$ 13,5 mi/ano por auditor.', 130, 690);
+        ctx.fillText('Convoque já os aprovados AFRE SEF-MG (2023)!', 130, 738);
+      } else if (currentCardTemplate === 3) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 64px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillText('20 EMPRESAS LEVAM', 88, 255);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('40% DAS ISENÇÕES.', 88, 335);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 31px Inter, sans-serif';
+        ctx.fillText('Minas Gerais abre mão de R$ 25,2 bilhões/ano', 88, 415);
+        ctx.fillText('em benefícios fiscais — e apenas 20 grandes grupos', 88, 460);
+        ctx.fillText('concentram cerca de R$ 7,3 bilhões desse total.', 88, 505);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(88, 565, W - 176, 225);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(88, 565, 14, 225);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 32px Inter, sans-serif';
+        ctx.fillText('JUSTIÇA FISCAL SE FAZ COM AUDITORIA!', 130, 635);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '500 28px Inter, sans-serif';
+        ctx.fillText('Não aumente impostos do cidadão mineiro.', 130, 690);
+        ctx.fillText('Convoque os Aprovados AFRE SEF-MG (2023)!', 130, 738);
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 62px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillText('MINERAÇÃO EM MINAS:', 88, 255);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('2,76% DE ROYALTIES.', 88, 335);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 31px Inter, sans-serif';
+        ctx.fillText('Enquanto o petróleo paga 18,18% de royalties,', 88, 415);
+        ctx.fillText('a CFEM média do minério é de apenas 2,76% — além', 88, 460);
+        ctx.fillText('de >R$ 120 bi de perdas históricas na Lei Kandir.', 88, 505);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(88, 565, W - 176, 225);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(88, 565, 14, 225);
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = '800 31px Inter, sans-serif';
+        ctx.fillText('AUDITAR GRANDES MINERADORAS EXIGE AFRE!', 130, 635);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '500 28px Inter, sans-serif';
+        ctx.fillText('Combata o subfaturamento e créditos sem lastro:', 130, 690);
+        ctx.fillText('Convoque o Cadastro de Reserva SEF-MG (2023)!', 130, 738);
+      }
+
+      // Footer bar on card
+      const supporter = (cardNameInput && cardNameInput.value.trim()) || '@aprovados.sefazmg • Apoio CR 2023';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.fillRect(88, 860, W - 176, 120);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 22px Inter, sans-serif';
+      ctx.fillText('Fonte: SEFAZ-MG • LOA/MG • Sindifisco-MG • STF', 120, 906);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 26px Inter, sans-serif';
+      ctx.fillText(supporter, 120, 950);
+    }
+
+    function downloadInstagramCard() {
+      if (!igCanvas) return;
+      const link = document.createElement('a');
+      link.download = `card-sefmg-tema-0${currentCardTemplate}.png`;
+      link.href = igCanvas.toDataURL('image/png');
+      link.click();
+      showToast('Card PNG baixado com sucesso!');
+    }
+
+    if (cardNameInput) {
+      cardNameInput.addEventListener('input', renderInstagramCard);
+    }
+
+    // ------------------------------------------------------------------------
+    // F. Inicialização após Window Load
+    // ------------------------------------------------------------------------
+    window.addEventListener('load', () => {
+      updateSimulator();
+      renderInstagramCard();
+    });
+
+    window.addEventListener('resize', () => {
+      updateSimulator();
+    });
+  </script>
+</body>
+</html>
